@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 使第一项前提为假。n=1 是最小允许值，此时 2n−1=1，且 Fin 2 的循环仍有两个位置步骤。",
+      "clause": "positive-size",
+      "conclusion": "每个满足条件的正整数都要有一份排列，参数的范围无上界且允许奇、偶数。",
+      "definitions": "原文的正整数与满足 0<n 的自然数一一对应，二者的数值相同。",
+      "dependencies": "这里用 ℕ、严格序及蕴涵扫过整个参数范围。由 n≥1 得 2n≥2，确保后续自然数减法与整数减法一致。",
+      "hypotheses": "猜想 3.9 的开头要求 n 为正整数，注 3.9(i) 末句对模数作替换后沿用这一要求。README 第 13 行和保存的两种语言的假设都明确写出正性。",
+      "nonvacuity": "n=1 时排列 (0,1) 见证该规模的结论，因为两个相邻和均为 1，与 1 和 3 均互素。",
+      "quantifiers": "Target 第 4 行先对所有自然数 n 量化，只有在 0<n 和两个排除条件成立时才进入排列的存在断言。",
+      "scope_and_credit": "正整数条件出自孙智伟的母猜想 3.9，经同作者的注 3.9(i) 末句沿用。 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 若解除排除，固定端点迫使排列为 (0,1,2)，其中 1+2=3 与 2n−1=3 的 gcd 为 3。n=4 若解除排除，(0,2,3,1,4) 的循环和为 2、5、4、5、4，均与 7、9 互素。冻结范围仍按来源保留这两个排除值。",
+      "clause": "excluded-sizes",
+      "conclusion": "冻结命题的有效范围恰为 {1,3,5,6,7,…}，与已保存的中英文假设一致。",
+      "definitions": "n≠2 与 n≠4 是自然数上的两个不等式，对应原文 n≠2,4 的两个排除值。",
+      "dependencies": "使用自然数等式的否定和蕴涵。两个排除值直接由前提承担，Fin 的长度仍由 n+1 给出。",
+      "hypotheses": "母猜想在引入排列前指定这两项排除，注 3.9(i) 的替换只涉及互素条件中的模数。",
+      "nonvacuity": "允许的偶数 n=6 具有见证 (0,1,2,3,5,4,6)，循环和为 1、3、5、8、9、10、6，各自都与 11 和 13 互素。",
+      "quantifiers": "Target 第 4 行的两个蕴涵紧接正性，要求同时有 n≠2 和 n≠4 才对该 n 寻找排列。",
+      "scope_and_credit": "README 第 13 行和 Target 第 4 行保存的是孙智伟母猜想的两项排除。注 3.9(ii) 的奇数范围只限该处所给的母猜想构造。 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时恰有位置与标签 0 和 1。多个相邻和取相同值仍符合排列定义，因为双射约束的是标签。",
+      "clause": "permutation",
+      "conclusion": "双射保证每个标签恰出现一次，同时保留可用位置标出首项、末项及循环相邻关系的序列。",
+      "definitions": "Fin (n+1) 的自然数值恰为 0 至 n。自等价 e 是从位置到标签的双射。取 i_j 为 e(j) 的自然数值可读出排列，反向由序列无重复且穷尽标签得到同一有限集合的自等价。",
+      "dependencies": "使用 Fin 的内建值域、自然数值投影和 Equiv 的双射性。",
+      "hypotheses": "原文规定排列的全部标签为 0 至 n，README 第 5 行和中英文题面保留了完整范围。",
+      "nonvacuity": "在最小规模，按顺序映射 0↦0、1↦1 给出自等价，且其两条循环位置边都符合互素条件。",
+      "quantifiers": "对每个允许的 n 先存在一个 e，再对该 e 施加端点等式和所有位置上的互素条件，因此两项检验共用一份排列。",
+      "scope_and_credit": "README 第 5 行的排列存在句与 Target 第 5 行的存在量词相配，排列要求来自孙智伟的母猜想。 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n>0 使 0 与 Fin.last n 不同。n=1 时两个等式固定了整个两项排列，并使首尾的两个位置步骤分别取 0+1 和 1+0。",
+      "clause": "prescribed-endpoints",
+      "conclusion": "每个见证须以标签 0 起始并以标签 n 收尾，故闭合边的和固定为 n+0。任一公因子若同时整除 n 与 2n±1，则整除 1，故该边的两项 gcd 都为 1。",
+      "definitions": "Fin (n+1) 中的 0 表示值为零的首位置或标签，Fin.last n 表示值为 n 的末位置或标签，因此两个等式分别是 i₀=0 和 iₙ=n。",
+      "dependencies": "使用 Fin 的 0、Fin.last 及同一自等价的两次求值。端点确定闭合边的数值，闭合位置仍由 finRotate 参与统一检验。",
+      "hypotheses": "母猜想明定序列的首末项，注 3.9(i) 末句保留这两个位置约束。README 第 5 行及两种语言的已保存题面均写出两式。",
+      "nonvacuity": "n=3 的排列 (0,2,1,3) 满足两个端点等式，循环和为 2、3、4、3，都与 5、7 互素。",
+      "quantifiers": "在同一个存在量词选出的 e 上，同时要求 e 0=0 和 e (Fin.last n)=Fin.last n，两式与后续逐边检验处于同一层合取。",
+      "scope_and_credit": "端点是同页母猜想 3.9 的原文条件，冻结目标第 5 行把它们编码为两个等式。 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=1 时，后继把位置 0 送到 1 并把 1 送到 0。两个位置步骤使用同一对标签，并分别接受检查。",
+      "clause": "cyclic-successor",
+      "conclusion": "逐位置产生 n 条连续位置边以及一步从末位回首位的闭合边，恰好给出来源的 n+1 个检查项。",
+      "definitions": "finRotate (n+1) 以位置值模 n+1 前进一步。位置值 j<n 时后继值为 j+1，j=n 时后继值为 0。",
+      "dependencies": "使用 Mathlib 的 finRotate、Fin 位置范围和 e 的函数应用。循环运算确定的是位置后继。",
+      "hypotheses": "有限位置集有 n+1 项，且 n>0。原文列举连续位置的和并把 iₙ+i₀ 列为最后一项。",
+      "nonvacuity": "对 (0,1)，从末位 1 出发计算出的后继为 0，闭合检查读出 1+0=1，和首步一样满足两项 gcd 条件。",
+      "quantifiers": "在 e 及其端点确定后，对每个 i∈Fin (n+1) 施加条件，包含 i=Fin.last n。",
+      "scope_and_credit": "README 第 5 行列出的 i_n+i_0 与 Target 第 6–8 行在末位置的求值相配。闭合检查继承自母猜想。 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 时排列 (0,2,1,3) 的边 1→3 给出 4，说明相加可越过标签上界 3。闭合边与另一条边都给出 3，符合逐边检验的语义。",
+      "clause": "adjacent-sum",
+      "conclusion": "普通边给出 i_j+i_{j+1}，闭合边给出 iₙ+i₀。相同的数值可出现在多个位置并由各位置各自检验。",
+      "definitions": "两个 `(… : ℕ)` 将 Fin 标签投影到自然数值，加号取普通自然数和。在非负整数上该和等于原文的普通整数和。",
+      "dependencies": "使用 Fin 到 ℕ 的值投影和 ℕ 加法。finRotate 的循环化作用于位置，其值经 e 取出后再进行加法。",
+      "hypotheses": "加数都是 0 至 n 的标签。由于 n>0，循环后继位置与当前不同，e 的单射性保证两标签不同，所以和介于 1 与 2n−1。",
+      "nonvacuity": "n=1 时两个位置分别计算 0+1 与 1+0，普通自然数加法均给出 1。",
+      "quantifiers": "每个位置 i 用同一个 e 求当前标签和后继标签，所得同一个和分别传入两个 gcd。",
+      "scope_and_credit": "相邻和列表来自孙智伟母猜想。README 第 5 行的每个加号在 Target 第 7–8 行的两个 gcd 中读作同一自然数加法表达式。 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时模数为 1、3，模数为 1 的 gcd 恒等于 1。n=7 时标签和 6+7=13 通过模数 15 的检验但未通过 13 的检验，标签和 2+3=5 则通过 13 的检验但未通过 15 的检验。",
+      "clause": "both-moduli",
+      "conclusion": "两式合取逐边要求 gcd(s,2n−1)=gcd(s,2n+1)=1。这也涵盖新模数为合数的情形，例如 n=7 的 15。",
+      "definitions": "正模数 m 下，s 与 m 互素的充要条件是 gcd(s,m)=1。原句的 2n±1 指一对数 2n−1 与 2n+1，Target 分别以自然数乘法、减法和加法求值。",
+      "dependencies": "使用 Nat.gcd 及 ℕ 上的加、乘、减和等式。自然数 gcd 对非负整数取值与原文中的整数互素判定一致。",
+      "hypotheses": "n>0 给出 2n≥2，因此 `2 * n - 1` 的自然数减法不会截断，且新模数至少分别为 1 和 3。",
+      "nonvacuity": "n=7 的排列 (0,2,5,6,1,3,4,7) 的循环和为 2、7、11、7、4、7、11、7，每个和都与 13、15 互素。",
+      "quantifiers": "对同一个 e 的每个位置，两个 `Nat.gcd … = 1` 由合取相连，所以同一个和必须同时通过两个模数的检验。",
+      "scope_and_credit": "两个新模数来自孙智伟注 3.9(i) 末句。README 第 5 行的 both 与 Target 第 7–8 行的合取对应。 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "532b93a6eacbdb4b0cc3e9437e8141531a39f240eb7b8c9e1c49bf1beb39c5ed",
+  "repository": "lean4human/L4H-20261215-032741-281B-SunCircularCoprimePermutationTwoModuli",
+  "reviewer_operation": "site-review-Vqk-0hQh4hk3yK4nI2p92DAltueI1tLAe0_p7YD6qrc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接提取固定 paper.pdf 的首页及 PDF 第 12 页。首页的题名、作者、刊物、卷期、刊载页段和 arXiv 版本日期与冻结 README 及保存引文相符。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 一致。固定 paper.txt 的第 494–496 行给出母猜想，第 498–501 行给出注 3.9(i)，第 502–513 行给出注 3.9(ii)。实现回执转录的末句与 PDF 还原断行后的原句一致，source-item.json 的中文展开与该替换一致。母猜想旁标注 2013-09-07，注 3.9(i) 的末句在所引版本中无单独的提出日期。保存的 2020 为所引版本年份。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12\n\n末句指示把母猜想的 n−1、n+1 同时替为 2n−1、2n+1。母猜想明确给出正整数 n 且 n≠2、4，0 至 n 的全排列，端点 i₀=0、iₙ=n，以及含 iₙ+i₀ 的 n+1 个相邻和。因此这一项的逻辑次序是对每个允许的 n 取一个排列，再对该排列的每个循环位置要求两项互素条件。题面的证明或否证针对这一完整命题。终止于注 3.9(i) 末句的来源定位覆盖该独立猜想，两个符号通过同一逐边合取实现。 https://arxiv.org/pdf/1309.1679v9#page=12\n\n注 3.9(i) 开头标明 A228886 是相关数据，参考文献 [10] 把 A228886 列入孙智伟的数列。前文关于模 90 的有限断言可由标签 2 检查。与其他七个标签相加时，只有 2+5=7 与 90 互素，而八元循环需要两个互异的邻点。此处 n=7 的新模数为 13、15，排列 (0,2,5,6,1,3,4,7) 的循环和 2、7、11、7、4、7、11、7 全部与 13、15 互素，展示了两项断言各自的适用范围。注 3.9(ii) 开头明确讨论母猜想的奇数情形。n=3 时该处第一种构造给出 (0,1,2,3)，其中和 5 与母猜想的 2、4 互素，但在变体中 gcd(5,2n−1)=5。固定目录中标为已证明的 25C0 记录及书面论证同样采用 n−1、n+1。 https://arxiv.org/pdf/1309.1679v9#page=12 https://oeis.org/A228886\n\nadmin-current.json 与 registered-context.json 的 body 相同。永久题号为 L4H-20261215-032741-281B-SunCircularCoprimePermutationTwoModuli，内部记录为 6b20b3ad6b60a4682e2f281b，登记修订及发布修订均为 1。coordinates.json 与 review-context.json 相同，review-entry.original.json 的对应字段一致，其来源审核状态为 awaiting_review。README 第 1、5、9、13 行分别保存登记的英文题名、题面、出处及假设，去掉第 1 行的 Markdown 标题前缀后均逐字一致。保存的 leanStatement 编码为 UTF-8 后与 Target.lean 的全部字节一致，含末尾换行，SHA-256 与冻结坐标一致。原始发布请求的 SHA-256 与实现回执一致，其题面、假设、Lean、引文、标签和归功字段与当前登记一致。两种语言的题名、出处、假设和题面文本逐字保留，登记补充了各语言的主题名称。\n\n由 Target 的 e 读取标签 i_j=e(j) 的自然数值，按 e 的双射性得到纸面的排列。反向由纸面排列的唯一性及穷尽性构造从有限位置到标签的自等价。两条端点等式约束该同一个 e。位置 j<n 的 finRotate 后继为 j+1，位置 n 的后继为 0。加法作用于两个标签的自然数值。对正 n，2n−1 的自然数减法与整数差相同。于是两种表述在每个允许的 n、每个排列、每条边上给出相同的两项 gcd 判定。中英文题面都明确覆盖两个端点、最后一条闭合边和两个新模数，假设字段都列出正性与两项排除。\n\n实际保存的首条引文以 original-conjecture 登记孙智伟为提出者，所引版本年份为 2020，中英文定位都指向注 3.9(i) 末句并说明沿用同页猜想 3.9 的假设。第二条引文的双语定位准确指向注 3.9(ii) 的母猜想奇数构造，第三条定位到注 3.9(i) 开头引为相关数据的 A228886。这两条登记为背景引文。priorCredit 把变体的提出和母猜想的奇数构造归于孙智伟。固定论文将本项表述为猜想，固定材料中本项的解答状态与实际登记的 open-question 相符。research-paper 对应论文出处，conjecture 对应原文的 guess，number-theory 和 combinatorics 分别对应 gcd 条件和循环排列的存在性。本次结论以固定来源和实际保存材料的静态对照为依据。 https://arxiv.org/pdf/1309.1679v9#page=12 https://oeis.org/A228886",
+  "source_digest": "a987840285f8ebc47379d76ee7d86cef3a017fe1671570ae976f3d63a289afa3",
+  "target_id": "proposition"
+}
