@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032741-281B-SunCircularCoprimePermutationTwoModuli",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535",
+      "source": {
+        "revision": "54745fcc9c243bc532b9643633fe8ca7428f4624",
+        "path": "README.md",
+        "sha256": "a987840285f8ebc47379d76ee7d86cef3a017fe1671570ae976f3d63a289afa3",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page 12, last sentence of Remark 3.9(i), with the hypotheses of Conjecture 3.9 on the same page",
+        "prior_credit": "Zhi-Wei Sun posed this variant in Remark 3.9(i). His constructions in Remark 3.9(ii) address odd sizes in the parent conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every such $n$ there exists a permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ such that each of the cyclic adjacent sums $i_0+i_1,\\ i_1+i_2,\\ \\ldots,\\ i_{n-1}+i_n,\\ i_n+i_0$ is coprime to both $2n-1$ and $2n+1$.",
+          "title": "Sun’s Remark 3.9(i) on cyclic permutations with coprime adjacent sums for two moduli",
+          "value": "The formal statement asks for a single permutation with prescribed endpoints and checks both coprimality conditions on every edge, including the closing edge."
+        },
+        "zh": {
+          "statement": "证明或否证下述命题。对每个这样的 $n$，存在 $0,1,\\ldots,n$ 的一个排列 $(i_0,i_1,\\ldots,i_n)$，满足 $i_0=0$ 且 $i_n=n$，并且每个循环相邻和 $i_0+i_1,\\ i_1+i_2,\\ \\ldots,\\ i_{n-1}+i_n,\\ i_n+i_0$ 都与 $2n-1$ 和 $2n+1$ 互素。",
+          "title": "孙智伟注 3.9(i) 中循环排列的相邻和与两个模数互素的猜想",
+          "value": "形式化目标要求同一个排列满足规定的端点，并在每条边上同时检验两项互素条件，其中包含首尾相接的一边。"
+        }
+      }
+    }
+  }
 }
