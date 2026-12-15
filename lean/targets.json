@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535",
-      "source": {
-        "revision": "54745fcc9c243bc532b9643633fe8ca7428f4624",
-        "path": "README.md",
-        "sha256": "a987840285f8ebc47379d76ee7d86cef3a017fe1671570ae976f3d63a289afa3",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Page 12, last sentence of Remark 3.9(i), with the hypotheses of Conjecture 3.9 on the same page",
-        "prior_credit": "Zhi-Wei Sun posed this variant in Remark 3.9(i). His constructions in Remark 3.9(ii) address odd sizes in the parent conjecture."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every such $n$ there exists a permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ such that each of the cyclic adjacent sums $i_0+i_1,\\ i_1+i_2,\\ \\ldots,\\ i_{n-1}+i_n,\\ i_n+i_0$ is coprime to both $2n-1$ and $2n+1$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟注 3.9(i) 中循环排列的相邻和与两个模数互素的猜想",
           "value": "形式化目标要求同一个排列满足规定的端点，并在每条边上同时检验两项互素条件，其中包含首尾相接的一边。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 由正性排除，n=2、4 由固定来源明确排除。n=1 时两项相邻和都为 1，两个新模数为 1、3。任一允许值的闭合和为 n，故其与 2n±1 的 gcd 均为 1。",
+        "correspondence": {
+          "conclusion": "每个允许的 n 都存在一个排列，使包括 iₙ+i₀ 在内的全部 n+1 个相邻和同时与 2n−1、2n+1 互素。",
+          "correspondence": "冻结 README 第 13 行明确参数条件，第 5 行给出存在命题以及证或否证的任务表述。Target 第 4–8 行用全称量词、蕴涵、有限自等价以及逐边 gcd 合取表达该命题。实际保存的中英文题面均展开最后的闭合和并陈述两个模数。",
+          "definitions": "排列把位置 0 至 n 双射到标签 0 至 n。位置 j<n 与 j+1 相邻，位置 n 与 0 相邻。相邻和用标签的普通整数值相加。和 s 与正模数 m 互素指 gcd(s,m)=1。",
+          "hypotheses": "n 为正整数，且 n≠2、n≠4。见证排列固定 i₀=0 及 iₙ=n，两个端点等式属于对存在见证的要求。",
+          "reviewer": "site-review-Vqk-0hQh4hk3yK4nI2p92DAltueI1tLAe0_p7YD6qrc",
+          "scope": "审核对象是注 3.9(i) 末句所提出的一项全称存在命题。同页猜想 3.9 提供它的参数范围、排列结构与循环边。注 3.9(i) 前文给出 OEIS 相关数据及模 90 的有限观察，注 3.9(ii) 给出母猜想的奇数构造。 https://arxiv.org/pdf/1309.1679v9#page=12",
+          "source_statement": "孙智伟《Some new problems in additive combinatorics》第 3 节，arXiv:1309.1679v9 的 PDF 第 12 页和印刷第 12 页，注 3.9(i) 末句写道 “We also guess that n ± 1 in Conjecture 3.9 can be replaced by 2n ± 1.” 将这一替换应用到同页猜想 3.9 的完整陈述，就得到本项。 https://arxiv.org/pdf/1309.1679v9#page=12"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 ℕ 的严格序、加法、乘法、减法和 Nat.gcd，以及 Fin、Equiv、Fin.last、finRotate 与 Fin 到 ℕ 的值投影。0<n 同时限定量词范围并保证 2n−1 可按普通整数减法读取。",
+        "domains": "n 通过 ℕ 上的 0<n、n≠2、n≠4 取遍纸面的允许正整数。位置与标签均为 0 至 n，用 Fin (n+1) 表示。相邻和及两个模数用自然数运算，其数值与纸面整数公式相同。",
+        "evidence": {
+          "audit_sha256": "1c618bf2601dd5c23f660f38c1de5814ec68a73090c9f4f671136f8935c16246",
+          "owner_pull_request": 1,
+          "proposal_sha256": "532b93a6eacbdb4b0cc3e9437e8141531a39f240eb7b8c9e1c49bf1beb39c5ed"
+        },
+        "nonvacuity": "n=1 的 (0,1) 与 n=6 的 (0,1,2,3,5,4,6) 分别给出允许的奇数和偶数实例。后一排列的循环和 1、3、5、8、9、10、6 各自都与 11、13 互素。",
+        "preparer": "site-publication-54745fcc9c243bc532b9643633fe8ca7428f4624",
+        "reviewer": "site-review-Vqk-0hQh4hk3yK4nI2p92DAltueI1tLAe0_p7YD6qrc",
+        "source_sha256": "a987840285f8ebc47379d76ee7d86cef3a017fe1671570ae976f3d63a289afa3",
+        "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page 12, last sentence of Remark 3.9(i), with the hypotheses of Conjecture 3.9 on the same page",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed this variant in Remark 3.9(i). His constructions in Remark 3.9(ii) address odd sizes in the parent conjecture.",
+        "revision": "54745fcc9c243bc532b9643633fe8ca7428f4624",
+        "sha256": "a987840285f8ebc47379d76ee7d86cef3a017fe1671570ae976f3d63a289afa3"
+      },
+      "state": "ready",
+      "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535"
     }
   }
 }
