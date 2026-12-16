@@ -22,13 +22,11 @@ theorem zigzagTail_le (n i : ℕ) : zigzagTail n i ≤ n := by
   unfold zigzagTail
   split_ifs <;> omega
 
-set_option maxHeartbeats 1000000 in
 theorem zigzagTail_inj {n i j : ℕ} (hn : 8 ≤ n) (hi : i ≤ n) (hj : j ≤ n)
     (h : zigzagTail n i = zigzagTail n j) : i = j := by
   unfold zigzagTail at h
   split_ifs at h <;> omega
 
-set_option maxHeartbeats 1000000 in
 private theorem zigzagTail_step {n i : ℕ} (hn : 8 ≤ n) (hi : i < n) :
     let s := zigzagTail n i + zigzagTail n (i + 1)
     s = n ∨ s = n - 1 ∨ s = 4 ∨ s + 3 = 2 * n ∨ 2 * s = n ∨ 2 * s + 1 = n := by
